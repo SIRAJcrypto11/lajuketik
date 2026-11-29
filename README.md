@@ -13,6 +13,12 @@ Mesin awalnya diadaptasi dari [TypeFlow](https://github.com/gitstq/TypeFlow), pr
 - Grafik tren WPM dan riwayat sesi.
 - Data tersimpan lokal di browser; tidak perlu akun atau backend.
 - Responsive untuk desktop dan mobile.
+- Desk Expo 2–5 Desember: profil demo 60 detik, pencatatan lead berbasis persetujuan, slot tindak lanjut, dan ekspor CSV lokal.
+
+## Operasi Expo dan kolaborasi
+
+- [Panduan operasi Expo](docs/EXPO-2026-12.md) menjelaskan alur demo, jadwal petugas, ekspor, dan batasan privasi.
+- [Handoff lintas agen dan PR](docs/AGENT-HANDOFF.md) menjadi aturan sumber kebenaran ketika pekerjaan dibagi lintas akun atau agen.
 
 ## Menjalankan lokal
 

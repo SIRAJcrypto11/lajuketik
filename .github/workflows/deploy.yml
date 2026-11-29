@@ -30,6 +30,7 @@ jobs:
           node --check js/app.js
           node --check js/words.js
           node --check js/input-routing.js
+          node --check js/expo-leads.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
