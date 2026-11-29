@@ -524,6 +524,23 @@
 
   // ---------- 事件绑定 ----------
   function bindEvents() {
+    window.addEventListener("lajuketik:expo-demo", (event) => {
+      if (state.running) {
+        if (event.detail) event.detail.ready = false;
+        return;
+      }
+      Object.assign(state.config, {
+        mode: "time",
+        time: 60,
+        language: "english",
+        punctuation: false,
+        numbers: false
+      });
+      syncUI();
+      reset();
+      if (event.detail) event.detail.ready = true;
+    });
+
     // 模式
     els.modeButtons.forEach((b) => b.addEventListener("click", () => {
       state.config.mode = b.dataset.mode;

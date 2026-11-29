@@ -42,11 +42,34 @@
         <section class="result" id="result" aria-label="Hasil latihan"><div class="result-heading"><div><span class="eyebrow">SESI SELESAI</span><h2>Bagus. Satu sesi lagi?</h2></div><div class="pb-badge" id="pbBadge">Rekor baru</div></div><div class="result-grid"><div class="r-item primary"><div class="v" id="resultWpm">0</div><div class="l">WPM</div></div><div class="r-item"><div class="v" id="resultAcc">0%</div><div class="l">Akurasi</div></div><div class="r-item"><div class="v" id="resultRaw">0</div><div class="l">Raw</div></div></div><div class="chart-label">Tren WPM</div><div id="chart"></div></section>
 
         <section class="history"><div class="history-head"><div><span class="eyebrow">RIWAYAT</span><h2>Sesi terbaru</h2></div><button class="clear" id="clearHistory">Hapus semua</button></div><ul id="historyList"></ul><div class="empty hidden" id="emptyHistory">Belum ada sesi. Hasil latihanmu akan muncul di sini.</div></section>
+
+        <section class="expo-desk" aria-labelledby="expoTitle">
+          <div class="expo-heading"><div><span class="eyebrow">DESK EXPO · 2–5 DESEMBER</span><h2 id="expoTitle">Demo cepat, tindak lanjut yang rapi.</h2><p>Untuk petugas. Lead tetap di perangkat ini sampai diekspor manual.</p></div><button class="expo-demo" id="expoDemo" type="button">Siapkan demo 60 detik</button></div>
+          <div class="expo-grid">
+            <form class="expo-form" id="expoLeadForm" novalidate>
+              <label>Nama <input id="expoName" name="name" autocomplete="name" maxlength="80" placeholder="Nama pengunjung" /></label>
+              <label>Organisasi <input id="expoOrganization" name="organization" autocomplete="organization" maxlength="100" placeholder="Opsional" /></label>
+              <label>WhatsApp atau email <input id="expoContact" name="contact" autocomplete="email" maxlength="120" placeholder="Untuk tindak lanjut" required /></label>
+              <label>Kebutuhan <select id="expoInterest" name="interest" required><option value="">Pilih kebutuhan</option><option value="demo">Demo aplikasi</option><option value="team">Latihan tim</option><option value="partnership">Kemitraan</option><option value="other">Lainnya</option></select></label>
+              <label>Waktu tindak lanjut <select id="expoFollowUpSlot" name="followUpSlot"></select></label>
+              <label class="expo-consent"><input id="expoConsent" name="consent" type="checkbox" /> <span>Pengunjung setuju kontaknya disimpan untuk tindak lanjut LajuKetik.</span></label>
+              <button class="expo-save" type="submit">Simpan lead</button>
+              <p class="expo-message" id="expoMessage" role="status" aria-live="polite"></p>
+            </form>
+            <aside class="expo-summary" aria-label="Ringkasan lead Expo">
+              <span class="eyebrow">TERSIMPAN DI PERANGKAT INI</span><strong><span id="expoLeadCount">0</span> lead</strong>
+              <p>Ekspor CSV pada pergantian petugas. Aplikasi tidak mengirim data atau membuat janji otomatis.</p>
+              <button class="expo-export" id="expoExport" type="button">Ekspor CSV</button>
+              <ul id="expoLeadList" class="expo-lead-list"></ul>
+            </aside>
+          </div>
+        </section>
       </main>
       <footer><span>LajuKetik</span><span>Latihan singkat. Progres nyata.</span></footer>
     </div>
     <script src="js/words.js"></script>
     <script src="js/input-routing.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/expo-leads.js"></script>
   </body>
 </html>
