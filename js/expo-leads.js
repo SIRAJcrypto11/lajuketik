@@ -20,6 +20,13 @@
     return `${contact.slice(0, 2)}•••${contact.slice(-2)}`;
   }
 
+  function isValidContact(contact) {
+    const email = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const digits = contact.replace(/\D/g, "");
+    const phone = /^\+?[0-9][0-9\s()\-]{6,18}$/.test(contact) && digits.length >= 8 && digits.length <= 15;
+    return email.test(contact) || phone;
+  }
+
   function getLeads(storage) {
     try {
       const leads = JSON.parse(storage.getItem(STORAGE_KEY));
@@ -43,7 +50,7 @@
       consent: input.consent === true
     };
     const errors = [];
-    if (lead.contact.length < 3) errors.push("Isi WhatsApp atau email agar tim dapat menindaklanjuti.");
+    if (!isValidContact(lead.contact)) errors.push("Isi WhatsApp atau email yang valid agar tim dapat menindaklanjuti.");
     if (!INTERESTS.some(([value]) => value === lead.interest)) errors.push("Pilih kebutuhan yang ingin dibahas.");
     if (lead.followUpSlot && !availableSlots().some((slot) => slot.value === lead.followUpSlot)) errors.push("Pilih jadwal tindak lanjut yang tersedia.");
     if (!lead.consent) errors.push("Persetujuan penyimpanan kontak diperlukan.");
@@ -94,7 +101,7 @@
     return `\uFEFF${rows.map((row) => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
   }
 
-  const api = { STORAGE_KEY, EVENT_DAYS, INTERESTS, availableSlots, getLeads, saveLead, toCsv, validateLead, maskContact };
+  const api = { STORAGE_KEY, EVENT_DAYS, INTERESTS, availableSlots, getLeads, saveLead, toCsv, validateLead, maskContact, isValidContact };
   root.LajuKetikExpo = api;
 
   if (!root.document || !root.localStorage) return;

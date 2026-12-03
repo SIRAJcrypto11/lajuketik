@@ -27,6 +27,12 @@ test("lead Expo membutuhkan kontak, kebutuhan, dan persetujuan", () => {
   assert.match(result.errors[0], /WhatsApp atau email/);
 });
 
+test("lead Expo menolak kontak yang bukan WhatsApp atau email", () => {
+  const result = expo.validateLead({ contact: "abc", interest: "demo", consent: true });
+  assert.equal(result.errors.length, 1);
+  assert.match(result.errors[0], /WhatsApp atau email/);
+});
+
 test("lead Expo disimpan pada namespace sendiri tanpa menyentuh data latihan", () => {
   storage.set("lajuketik:stats", '[{"wpm":60}]');
   const result = expo.saveLead(sandbox.window.localStorage, {
